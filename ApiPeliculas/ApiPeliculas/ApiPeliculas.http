@@ -1,0 +1,37 @@
+@ApiPeliculas_HostAddress = https://localhost:7080
+
+### 1. Listar todas las categorías (200)
+GET {{ApiPeliculas_HostAddress}}/api/categorias
+Accept: application/json
+
+### 2. Consultar una categoría por Id (200 o 404)
+GET {{ApiPeliculas_HostAddress}}/api/categorias/1
+Accept: application/json
+
+### 3. Crear una categoría (201; 409 si ya existe; 400 si el nombre está vacío)
+POST {{ApiPeliculas_HostAddress}}/api/categorias
+Content-Type: application/json
+
+{
+  "nombre": "Terror"
+}
+
+### 4. Actualizar completa con PUT (204)
+PUT {{ApiPeliculas_HostAddress}}/api/categorias/1
+Content-Type: application/json
+
+{
+  "id": 1,
+  "nombre": "Acción y Aventura"
+}
+
+### 5. Actualizar solo el nombre con PATCH (204)
+PATCH {{ApiPeliculas_HostAddress}}/api/categorias/2
+Content-Type: application/json
+
+{
+  "nombre": "Comedia Romántica"
+}
+
+### 6. Eliminar (204 o 404)
+DELETE {{ApiPeliculas_HostAddress}}/api/categorias/3

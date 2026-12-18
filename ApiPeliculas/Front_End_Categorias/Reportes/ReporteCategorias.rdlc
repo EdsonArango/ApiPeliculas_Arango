@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+  <AutoRefresh>0</AutoRefresh>
+  <DataSources>
+    <DataSource Name="OrigenCategorias">
+      <ConnectionProperties>
+        <DataProvider>System.Data.DataSet</DataProvider>
+        <ConnectString>/* Local Connection */</ConnectString>
+      </ConnectionProperties>
+    </DataSource>
+  </DataSources>
+  <DataSets>
+    <DataSet Name="DSCategorias">
+      <Query>
+        <DataSourceName>OrigenCategorias</DataSourceName>
+        <CommandText>/* Local Query */</CommandText>
+      </Query>
+      <Fields>
+        <Field Name="Id">
+          <DataField>Id</DataField>
+          <rd:TypeName>System.Int32</rd:TypeName>
+        </Field>
+        <Field Name="Nombre">
+          <DataField>Nombre</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="FechaCreacion">
+          <DataField>FechaCreacion</DataField>
+          <rd:TypeName>System.DateTime</rd:TypeName>
+        </Field>
+      </Fields>
+    </DataSet>
+  </DataSets>
+  <ReportSections>
+    <ReportSection>
+      <Body>
+        <ReportItems>
+          <Tablix Name="TablaCategorias">
+            <TablixBody>
+              <TablixColumns>
+                <TablixColumn><Width>3cm</Width></TablixColumn>
+                <TablixColumn><Width>9.5cm</Width></TablixColumn>
+                <TablixColumn><Width>4.5cm</Width></TablixColumn>
+              </TablixColumns>
+              <TablixRows>
+                <!-- Encabezado -->
+                <TablixRow>
+                  <Height>0.8cm</Height>
+                  <TablixCells>
+                    <TablixCell><CellContents>
+                      <Textbox Name="EncCodigo">
+                        <CanGrow>true</CanGrow><KeepTogether>true</KeepTogether>
+                        <Paragraphs><Paragraph><TextRuns><TextRun><Value>C&#243;digo</Value><Style><FontFamily>Arial</FontFamily><FontSize>10pt</FontSize><FontWeight>Bold</FontWeight><Color>White</Color></Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs>
+                        <Style><Border><Color>#BFBFBF</Color><Style>Solid</Style></Border><BackgroundColor>#231F20</BackgroundColor><VerticalAlign>Middle</VerticalAlign><PaddingLeft>4pt</PaddingLeft><PaddingRight>4pt</PaddingRight></Style>
+                      </Textbox>
+                    </CellContents></TablixCell>
+                    <TablixCell><CellContents>
+                      <Textbox Name="EncNombre">
+                        <CanGrow>true</CanGrow><KeepTogether>true</KeepTogether>
+                        <Paragraphs><Paragraph><TextRuns><TextRun><Value>Nombre</Value><Style><FontFamily>Arial</FontFamily><FontSize>10pt</FontSize><FontWeight>Bold</FontWeight><Color>White</Color></Style></TextRun></TextRuns><Style /></Paragraph></Paragraphs>
+                        <Style><Border><Color>#BFBFBF</Color><Style>Solid</Style></Border><BackgroundColor>#231F20</BackgroundColor><VerticalAlign>Middle</VerticalAlign><PaddingLeft>4pt</PaddingLeft><PaddingRight>4pt</PaddingRight></Style>
+                      </Textbox>
+                    </CellContents></TablixCell>
+                    <TablixCell><CellContents>
+                      <Textbox Name="EncFecha">
+                        <CanGrow>true</CanGrow><KeepTogether>true</KeepTogether>
+                        <Paragraphs><Paragraph><TextRuns><TextRun><Value>Fecha de creaci&#243;n</Value><Style><FontFamily>Arial</FontFamily><FontSize>10pt</FontSize><FontWeight>Bold</FontWeight><Color>White</Color></Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs>
+                        <Style><Border><Color>#BFBFBF</Color><Style>Solid</Style></Border><BackgroundColor>#231F20</BackgroundColor><VerticalAlign>Middle</VerticalAlign><PaddingLeft>4pt</PaddingLeft><PaddingRight>4pt</PaddingRight></Style>
+                      </Textbox>
+                    </CellContents></TablixCell>
+                  </TablixCells>
+                </TablixRow>
+                <!-- Detalle -->
+                <TablixRow>
+                  <Height>0.7cm</Height>
+                  <TablixCells>
+                    <TablixCell><CellContents>
+                      <Textbox Name="Codigo">
+                        <CanGrow>true</CanGrow><KeepTogether>true</KeepTogether>
+                        <Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!Id.Value</Value><Style><FontFamily>Arial</FontFamily><FontSize>10pt</FontSize></Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs>
+                        <Style><Border><Color>#BFBFBF</Color><Style>Solid</Style></Border><BackgroundColor>=IIf(RowNumber(Nothing) Mod 2 = 0, "#F2F2F2", "White")</BackgroundColor><VerticalAlign>Middle</VerticalAlign><PaddingLeft>4pt</PaddingLeft><PaddingRight>4pt</PaddingRight></Style>
+                      </Textbox>
+                    </CellContents></TablixCell>
+                    <TablixCell><CellContents>
+                      <Textbox Name="Nombre">
+                        <CanGrow>true</CanGrow><KeepTogether>true</KeepTogether>
+                        <Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!Nombre.Value</Value><Style><FontFamily>Arial</FontFamily><FontSize>10pt</FontSize></Style></TextRun></TextRuns><Style /></Paragraph></Paragraphs>
+                        <Style><Border><Color>#BFBFBF</Color><Style>Solid</Style></Border><BackgroundColor>=IIf(RowNumber(Nothing) Mod 2 = 0, "#F2F2F2", "White")</BackgroundColor><VerticalAlign>Middle</VerticalAlign><PaddingLeft>4pt</PaddingLeft><PaddingRight>4pt</PaddingRight></Style>
+                      </Textbox>
+                    </CellContents></TablixCell>
+                    <TablixCell><CellContents>
+                      <Textbox Name="FechaCreacion">
+                        <CanGrow>true</CanGrow><KeepTogether>true</KeepTogether>
+                        <Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!FechaCreacion.Value</Value><Style><FontFamily>Arial</FontFamily><FontSize>10pt</FontSize><Format>dd/MM/yyyy</Format></Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs>
+                        <Style><Border><Color>#BFBFBF</Color><Style>Solid</Style></Border><BackgroundColor>=IIf(RowNumber(Nothing) Mod 2 = 0, "#F2F2F2", "White")</BackgroundColor><VerticalAlign>Middle</VerticalAlign><PaddingLeft>4pt</PaddingLeft><PaddingRight>4pt</PaddingRight></Style>
+                      </Textbox>
+                    </CellContents></TablixCell>
+                  </TablixCells>
+                </TablixRow>
+                <!-- Total -->
+                <TablixRow>
+                  <Height>0.8cm</Height>
+                  <TablixCells>
+                    <TablixCell><CellContents>
+                      <Textbox Name="TotalLabel">
+                        <CanGrow>true</CanGrow><KeepTogether>true</KeepTogether>
+                        <Paragraphs><Paragraph><TextRuns><TextRun><Value>Total:</Value><Style><FontFamily>Arial</FontFamily><FontSize>10pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs>
+                        <Style><Border><Color>#BFBFBF</Color><Style>Solid</Style></Border><TopBorder><Color>#EF4023</Color><Style>Solid</Style><Width>2pt</Width></TopBorder><BackgroundColor>#FBE3DE</BackgroundColor><VerticalAlign>Middle</VerticalAlign></Style>
+                      </Textbox>
+                    </CellContents></TablixCell>
+                    <TablixCell><CellContents>
+                      <Textbox Name="TotalCantidad">
+                        <CanGrow>true</CanGrow><KeepTogether>true</KeepTogether>
+                        <Paragraphs><Paragraph><TextRuns><TextRun><Value>=CountRows() &amp; " categor" &amp; ChrW(237) &amp; "as"</Value><Style><FontFamily>Arial</FontFamily><FontSize>10pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns><Style /></Paragraph></Paragraphs>
+                        <Style><Border><Color>#BFBFBF</Color><Style>Solid</Style></Border><TopBorder><Color>#EF4023</Color><Style>Solid</Style><Width>2pt</Width></TopBorder><BackgroundColor>#FBE3DE</BackgroundColor><VerticalAlign>Middle</VerticalAlign><PaddingLeft>4pt</PaddingLeft></Style>
+                      </Textbox>
+                    </CellContents></TablixCell>
+                    <TablixCell><CellContents>
+                      <Textbox Name="TotalVacio">
+                        <CanGrow>true</CanGrow><KeepTogether>true</KeepTogether>
+                        <Paragraphs><Paragraph><TextRuns><TextRun><Value /></TextRun></TextRuns></Paragraph></Paragraphs>
+                        <Style><Border><Color>#BFBFBF</Color><Style>Solid</Style></Border><TopBorder><Color>#EF4023</Color><Style>Solid</Style><Width>2pt</Width></TopBorder><BackgroundColor>#FBE3DE</BackgroundColor><VerticalAlign>Middle</VerticalAlign></Style>
+                      </Textbox>
+                    </CellContents></TablixCell>
+                  </TablixCells>
+                </TablixRow>
+              </TablixRows>
+            </TablixBody>
+            <TablixColumnHierarchy>
+              <TablixMembers><TablixMember /><TablixMember /><TablixMember /></TablixMembers>
+            </TablixColumnHierarchy>
+            <TablixRowHierarchy>
+              <TablixMembers>
+                <TablixMember><KeepWithGroup>After</KeepWithGroup><RepeatOnNewPage>true</RepeatOnNewPage></TablixMember>
+                <TablixMember><Group Name="Detalles" /></TablixMember>
+                <TablixMember><KeepWithGroup>Before</KeepWithGroup></TablixMember>
+              </TablixMembers>
+            </TablixRowHierarchy>
+            <RepeatColumnHeaders>true</RepeatColumnHeaders>
+            <DataSetName>DSCategorias</DataSetName>
+            <NoRowsMessage>No hay categorías en el rango de fechas seleccionado.</NoRowsMessage>
+            <Top>0cm</Top><Left>0cm</Left><Height>2.3cm</Height><Width>17cm</Width>
+            <Style><Border><Style>None</Style></Border><FontFamily>Arial</FontFamily></Style>
+          </Tablix>
+        </ReportItems>
+        <Height>2.3cm</Height><Style />
+      </Body>
+      <Width>17cm</Width>
+      <Page>
+        <PageHeader>
+          <Height>2.6cm</Height>
+          <PrintOnFirstPage>true</PrintOnFirstPage><PrintOnLastPage>true</PrintOnLastPage>
+          <ReportItems>
+            <Textbox Name="AppNombre">
+              <CanGrow>true</CanGrow><KeepTogether>true</KeepTogether>
+              <Paragraphs><Paragraph><TextRuns><TextRun><Value>ApiPeliculas &#183; Categor&#237;as</Value><Style><FontFamily>Arial</FontFamily><FontSize>9pt</FontSize><Color>#595959</Color></Style></TextRun></TextRuns></Paragraph></Paragraphs>
+              <Top>0cm</Top><Left>0cm</Left><Height>0.5cm</Height><Width>10cm</Width><Style />
+            </Textbox>
+            <Textbox Name="FechaEmision">
+              <CanGrow>true</CanGrow><KeepTogether>true</KeepTogether>
+              <Paragraphs><Paragraph><TextRuns><TextRun><Value>="Emitido: " &amp; Format(Globals!ExecutionTime, "dd/MM/yyyy HH:mm")</Value><Style><FontFamily>Arial</FontFamily><FontSize>9pt</FontSize><Color>#595959</Color></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs>
+              <Top>0cm</Top><Left>10cm</Left><Height>0.5cm</Height><Width>7cm</Width><Style />
+            </Textbox>
+            <Textbox Name="TituloReporte">
+              <CanGrow>true</CanGrow><KeepTogether>true</KeepTogether>
+              <Paragraphs><Paragraph><TextRuns><TextRun><Value>=Parameters!Titulo.Value</Value><Style><FontFamily>Arial</FontFamily><FontSize>16pt</FontSize><FontWeight>Bold</FontWeight><Color>#231F20</Color></Style></TextRun></TextRuns></Paragraph></Paragraphs>
+              <Top>0.7cm</Top><Left>0cm</Left><Height>0.9cm</Height><Width>17cm</Width>
+              <Style><Border><Style>None</Style></Border><BottomBorder><Color>#EF4023</Color><Style>Solid</Style><Width>2pt</Width></BottomBorder></Style>
+            </Textbox>
+            <Textbox Name="FiltroAplicado">
+              <CanGrow>true</CanGrow><KeepTogether>true</KeepTogether>
+              <Paragraphs><Paragraph><TextRuns><TextRun><Value>=Parameters!Filtro.Value</Value><Style><FontFamily>Arial</FontFamily><FontSize>9pt</FontSize><FontStyle>Italic</FontStyle><Color>#595959</Color></Style></TextRun></TextRuns></Paragraph></Paragraphs>
+              <Top>1.8cm</Top><Left>0cm</Left><Height>0.5cm</Height><Width>17cm</Width><Style />
+            </Textbox>
+          </ReportItems>
+          <Style><Border><Style>None</Style></Border></Style>
+        </PageHeader>
+        <PageFooter>
+          <Height>0.8cm</Height>
+          <PrintOnFirstPage>true</PrintOnFirstPage><PrintOnLastPage>true</PrintOnLastPage>
+          <ReportItems>
+            <Textbox Name="NumeroPagina">
+              <CanGrow>true</CanGrow><KeepTogether>true</KeepTogether>
+              <Paragraphs><Paragraph><TextRuns><TextRun><Value>="Página " &amp; Globals!PageNumber &amp; " de " &amp; Globals!TotalPages</Value><Style><FontFamily>Arial</FontFamily><FontSize>9pt</FontSize><Color>#595959</Color></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs>
+              <Top>0.2cm</Top><Left>0cm</Left><Height>0.5cm</Height><Width>17cm</Width><Style />
+            </Textbox>
+          </ReportItems>
+          <Style><Border><Style>None</Style></Border></Style>
+        </PageFooter>
+        <PageHeight>29.7cm</PageHeight><PageWidth>21cm</PageWidth>
+        <LeftMargin>2cm</LeftMargin><RightMargin>2cm</RightMargin><TopMargin>1.5cm</TopMargin><BottomMargin>1.5cm</BottomMargin>
+        <Style />
+      </Page>
+    </ReportSection>
+  </ReportSections>
+  <ReportParameters>
+    <ReportParameter Name="Titulo"><DataType>String</DataType><Prompt>Título</Prompt></ReportParameter>
+    <ReportParameter Name="Filtro"><DataType>String</DataType><AllowBlank>true</AllowBlank><Prompt>Filtro</Prompt></ReportParameter>
+  </ReportParameters>
+  <Language>es-PE</Language>
+  <rd:ReportUnitType>Cm</rd:ReportUnitType>
+</Report>

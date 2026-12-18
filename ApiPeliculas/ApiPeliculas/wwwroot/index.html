@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>API Películas - Categorías</title>
+    <style>
+        body { font-family: Segoe UI, Arial, sans-serif; margin: 2rem auto; max-width: 900px; color: #222; }
+        h1 { margin-bottom: .2rem; }
+        nav a { margin-right: 1rem; }
+        form { display: flex; gap: .5rem; margin: 1rem 0; }
+        input { flex: 1; padding: .5rem; }
+        button { padding: .45rem .9rem; cursor: pointer; }
+        table { width: 100%; border-collapse: collapse; margin-top: .5rem; }
+        th, td { border: 1px solid #ccc; padding: .45rem; text-align: left; }
+        th { background: #f0f0f0; }
+        #estado { font-weight: bold; }
+        .ok { color: #1a7f37; } .error { color: #c62828; }
+        pre { background: #1e1e1e; color: #d4d4d4; padding: 1rem; overflow: auto; max-height: 300px; }
+    </style>
+</head>
+<body>
+    <h1>Categorías de películas</h1>
+    <nav>
+        <a href="/scalar" target="_blank">Scalar</a>
+        <a href="/swagger" target="_blank">Swagger UI</a>
+        <a href="/openapi/v1.json" target="_blank">OpenAPI JSON</a>
+        <a href="/api/categorias" target="_blank">GET /api/categorias</a>
+    </nav>
+
+    <form id="formulario">
+        <input type="hidden" id="id" />
+        <input id="nombre" placeholder="Nombre de la categoría" maxlength="100" />
+        <button type="submit" id="btnGuardar">Crear</button>
+        <button type="button" id="btnCancelar" hidden>Cancelar</button>
+    </form>
+
+    <table>
+        <thead>
+            <tr><th>Id</th><th>Nombre</th><th>Fecha de creación</th><th>Acciones</th></tr>
+        </thead>
+        <tbody id="tabla"></tbody>
+    </table>
+
+    <h3>Última respuesta del API: <span id="estado"></span></h3>
+    <pre id="respuesta"></pre>
+
+    <script>
+        const url = "/api/categorias";
+        const $ = id => document.getElementById(id);
+
+        // Llama al API y muestra el método, la URL, el código de estado y el JSON devuelto
+        async function llamarApi(metodo, ruta, cuerpo) {
+            const opciones = { method: metodo, headers: { "Content-Type": "application/json" } };
+            if (cuerpo) opciones.body = JSON.stringify(cuerpo);
+
+            const res = await fetch(ruta, opciones);
+            const texto = await res.text();
+            let datos = null;
+            try { datos = texto ? JSON.parse(texto) : null; } catch { datos = texto; }
+
+            $("estado").textContent = `${metodo} ${ruta} → ${res.status} ${res.statusText}`;
+            $("estado").className = res.ok ? "ok" : "error";
+            $("respuesta").textContent = datos === null ? "(sin contenido)" : JSON.stringify(datos, null, 2);
+            return { ok: res.ok, datos };
+        }
+
+        async function cargar() {
+            const { ok, datos } = await llamarApi("GET", url);
+            if (!ok) return;
+            $("tabla").innerHTML = "";
+            for (const c of datos) {
+                const fila = document.createElement("tr");
+                fila.innerHTML = `
+                    <td>${c.id}</td>
+                    <td></td>
+                    <td>${new Date(c.fechaCreacion).toLocaleString("es-PE")}</td>
+                    <td>
+                        <button data-accion="ver">Ver</button>
+                        <button data-accion="editar">Editar</button>
+                        <button data-accion="borrar">Eliminar</button>
+                    </td>`;
+                fila.children[1].textContent = c.nombre; // evita inyectar HTML
+                fila.querySelector("[data-accion=ver]").onclick = () => llamarApi("GET", `${url}/${c.id}`);
+                fila.querySelector("[data-accion=editar]").onclick = () => editar(c);
+                fila.querySelector("[data-accion=borrar]").onclick = () => borrar(c);
+                $("tabla").appendChild(fila);
+            }
+        }
+
+        function editar(c) {
+            $("id").value = c.id;
+            $("nombre").value = c.nombre;
+            $("btnGuardar").textContent = "Actualizar";
+            $("btnCancelar").hidden = false;
+            $("nombre").focus();
+        }
+
+        function limpiar() {
+            $("id").value = "";
+            $("nombre").value = "";
+            $("btnGuardar").textContent = "Crear";
+            $("btnCancelar").hidden = true;
+        }
+
+        async function borrar(c) {
+            const r = await llamarApi("DELETE", `${url}/${c.id}`);
+            if (r.ok) await refrescarConservandoRespuesta();
+        }
+
+        // Recarga la tabla sin perder en pantalla la respuesta de la última operación
+        async function refrescarConservandoRespuesta() {
+            const estado = $("estado").textContent, clase = $("estado").className, resp = $("respuesta").textContent;
+            await cargar();
+            $("estado").textContent = estado; $("estado").className = clase; $("respuesta").textContent = resp;
+        }
+
+        $("formulario").onsubmit = async e => {
+            e.preventDefault();
+            const id = $("id").value;
+            const nombre = $("nombre").value;
+            const r = id
+                ? await llamarApi("PUT", `${url}/${id}`, { id: Number(id), nombre })
+                : await llamarApi("POST", url, { nombre });
+            if (r.ok) { limpiar(); await refrescarConservandoRespuesta(); }
+        };
+        $("btnCancelar").onclick = limpiar;
+
+        cargar();
+    </script>
+</body>
+</html>

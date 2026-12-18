@@ -1,0 +1,12 @@
+ApiPeliculas - Taller Dirigido Nro. 2 (.NET 10)
+
+1. Abrir ApiPeliculas.csproj en Visual Studio 2026 (o VS 2022 17.14+ con SDK .NET 10).
+2. Revisar la cadena de conexión en appsettings.json (Server=.\SQLEXPRESS).
+3. Consola del Administrador de paquetes:
+     Add-Migration Inicial
+     Update-Database
+4. F5. Se abre la página de resultados (index.html).
+   Scalar:      /scalar
+   Swagger UI:  /swagger
+   OpenAPI:     /openapi/v1.json
+   Pruebas:     ApiPeliculas.http

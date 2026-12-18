@@ -1,0 +1,17 @@
+@model CategoriaDto
+@{
+    ViewData["Title"] = "Eliminar categoría";
+}
+
+<h2>Eliminar categoría</h2>
+<h3>¿Está seguro de que desea eliminar esta categoría?</h3>
+
+<div class="mb-3">
+    <strong>@Model.Nombre</strong> creada el @Model.FechaCreacion.ToString("dd/MM/yyyy HH:mm")
+</div>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Eliminar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>

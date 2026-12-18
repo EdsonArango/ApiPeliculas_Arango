@@ -1,0 +1,58 @@
+@model IEnumerable<CategoriaDto>
+@{
+    ViewData["Title"] = "Categorías";
+}
+
+<h2>Lista de categorías</h2>
+
+@if (TempData["Mensaje"] is string mensaje)
+{
+    <div class="alert alert-success">@mensaje</div>
+}
+@if (TempData["Error"] is string errorTemp)
+{
+    <div class="alert alert-danger">@errorTemp</div>
+}
+@if (ViewData["Error"] is string error)
+{
+    <div class="alert alert-danger">@error</div>
+}
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Nueva categoría</a>
+</p>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Nombre</th>
+            <th>Fecha de creación</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (!Model.Any())
+        {
+            <tr>
+                <td colspan="4" class="text-center text-muted">No hay categorías para mostrar.</td>
+            </tr>
+        }
+        else
+        {
+            @foreach (var c in Model)
+            {
+                <tr>
+                    <td>@c.Id</td>
+                    <td>@c.Nombre</td>
+                    <td>@c.FechaCreacion.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@c.Id">Detalles</a> |
+                        <a asp-action="Edit" asp-route-id="@c.Id">Editar</a> |
+                        <a asp-action="Delete" asp-route-id="@c.Id">Eliminar</a>
+                    </td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>

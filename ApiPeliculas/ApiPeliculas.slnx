@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="ApiPeliculas/ApiPeliculas.csproj" />
+  <Project Path="Front_End_Categorias/Front_End_Categorias.csproj" />
+</Solution>
